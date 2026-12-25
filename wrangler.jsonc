@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sanjeevsingh-oneps",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "production": {
+      "name": "sanjeevsingh-oneps",
+      "routes": [
+        { "pattern": "sanjeevsingh.oneps.in", "custom_domain": true }
+      ]
+    }
+  }
+}

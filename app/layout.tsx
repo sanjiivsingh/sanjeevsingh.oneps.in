@@ -1,59 +1,55 @@
 import type { Metadata } from "next";
+import { DM_Serif_Display, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
+
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanjeevsingh.oneps.in"),
-  title: "Sanjeev Singh | Azure DevSecOps & Cloud Infrastructure Freelance Engineer",
+  title: "Sanjeev Singh — Founder, OnePS | Vision, Systems & Cloud Architecture",
   description:
-    "Sanjeev Singh is a senior freelance Azure DevSecOps and cloud infrastructure engineer specializing in Azure Landing Zones, Terraform, Azure networking, AKS platform engineering, DevSecOps CI/CD and cloud security automation.",
-  keywords: [
-    "Sanjeev Singh",
-    "Sanjeev Singh freelancer",
-    "Azure DevSecOps engineer",
-    "Azure Landing Zone",
-    "Terraform freelancer",
-    "Azure cloud infrastructure engineer",
-    "AKS platform engineering",
-    "Kubernetes security",
-    "GitHub Actions Azure OIDC",
-    "Azure DevOps pipelines",
-    "Azure networking hub and spoke",
-    "Azure security governance",
-    "cloud infrastructure freelancer",
-    "DevSecOps automation",
-    "Azure Policy",
-    "Microsoft Defender for Cloud"
-  ],
+    "Sanjeev Singh, Founder & Principal Architect of OnePS (One Point Solutions). Vision, institutional heritage, cloud & AI engineering principles, and open-source workshop.",
   authors: [{ name: "Sanjeev Singh" }],
-  creator: "Sanjeev Singh",
   openGraph: {
-    title: "Sanjeev Singh | Azure DevSecOps & Cloud Infrastructure Freelance Engineer",
+    title: "Sanjeev Singh — Founder, OnePS (One Point Solutions)",
     description:
-      "Designing, securing and automating production-grade Azure platforms — Landing Zones, Terraform, AKS, DevSecOps CI/CD and cloud governance.",
+      "Vision, institutional heritage, and systems engineering behind OnePS.",
     url: "https://sanjeevsingh.oneps.in",
-    siteName: "Sanjeev Singh Portfolio",
-    type: "website"
+    siteName: "Sanjeev Singh — OnePS Founder",
+    type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sanjeev Singh | Azure DevSecOps & Cloud Infrastructure Freelance Engineer",
-    description:
-      "Designing, securing and automating production-grade Azure platforms — Landing Zones, Terraform, AKS, DevSecOps CI/CD and cloud governance."
-  }
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="light">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${dmSerif.variable} ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-ivory text-ink">
+        {children}
+      </body>
     </html>
   );
 }

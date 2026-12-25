@@ -187,7 +187,7 @@ export function HighTechVideoPlayer() {
               <RotateCcw size={15} />
             </button>
             <span className="text-[11px] text-slate-300 ml-2 font-mono">
-              {formatTime(currentTime)} / {formatTime(duration)} //{" "}
+              {formatTime(currentTime)} / {formatTime(duration)} {"//"}{" "}
               <span className="text-cyan-400 font-semibold">
                 {reelMode === "master" ? "Full Master Engineering Reel" : "Quick Architecture Loop"}
               </span>
