@@ -222,41 +222,37 @@ export function FounderAkshvani() {
     return () => window.clearTimeout(t);
   }, [isOpen, dismissed]);
 
+  // Auto-hide the idle Namaste popup after 5.5s (without voice)
   useEffect(() => {
     if (!showIdle || isOpen || dismissed) return;
-    if (typeof window === "undefined" || typeof window.speechSynthesis === "undefined") {
-      const fb = globalThis.setTimeout(() => { setShowIdle(false); setDismissed(true); }, 6000);
-      return () => globalThis.clearTimeout(fb);
-    }
-    let done = false;
-    let fb: number | null = null;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      if (fb !== null) window.clearTimeout(fb);
+    const fb = globalThis.setTimeout(() => {
       setShowIdle(false);
       setDismissed(true);
-    };
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance("Namaste! Welcome to Sanjeev Singh's founder site. I am akshvani, how may I help you today?");
-    const voices = synth.getVoices();
-    const female = voices.find((v) => /neerja|veena|raveena|samantha|karen|victoria|zira|female/i.test(v.name)) || voices[0];
-    if (female) u.voice = female;
-    u.lang = female?.lang || "en-IN";
-    u.pitch = 1.08;
-    u.rate = 0.96;
-    u.onend = finish;
-    u.onerror = () => { fb = window.setTimeout(finish, 5500); };
-    synth.speak(u);
-    const chk = window.setTimeout(() => { if (!synth.speaking && !done) fb = window.setTimeout(finish, 6000); }, 600);
-    return () => {
-      done = true;
-      window.clearTimeout(chk);
-      if (fb !== null) window.clearTimeout(fb);
-      try { synth.cancel(); } catch {}
-    };
+    }, 5500);
+    return () => globalThis.clearTimeout(fb);
   }, [showIdle, isOpen, dismissed]);
+
+  const speakGreetingOnClick = () => {
+    if (typeof window === "undefined" || typeof window.speechSynthesis === "undefined") return;
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(
+        "Namaste! Welcome. I am your assistant here, how can I help you?"
+      );
+      const voices = synth.getVoices();
+      const female =
+        voices.find((v) =>
+          /neerja|veena|raveena|samantha|karen|victoria|zira|female/i.test(v.name)
+        ) || voices[0];
+      if (female) u.voice = female;
+      u.lang = female?.lang || "en-IN";
+      u.pitch = 1.08;
+      u.rate = 0.96;
+      u.volume = 1;
+      synth.speak(u);
+    } catch {}
+  };
 
   const replyFor = (q: string): Omit<ChatMessage, "id" | "sender"> => {
     const lower = q.toLowerCase();
@@ -470,6 +466,7 @@ export function FounderAkshvani() {
               <button
                 type="button"
                 onClick={() => {
+                  speakGreetingOnClick();
                   setShowIdle(false);
                   setDismissed(true);
                   setIsOpen(true);
@@ -489,6 +486,7 @@ export function FounderAkshvani() {
               const moved = dragRef.current.moved;
               stopDrag(e);
               if (!moved) {
+                speakGreetingOnClick();
                 setShowIdle(false);
                 setDismissed(true);
                 setIsOpen(true);
