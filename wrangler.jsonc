@@ -8,15 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "routes": [
+    { "pattern": "sanjeevsingh.oneps.in", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
-  },
-  "env": {
-    "production": {
-      "name": "sanjeevsingh-oneps",
-      "routes": [
-        { "pattern": "sanjeevsingh.oneps.in", "custom_domain": true }
-      ]
-    }
   }
 }
