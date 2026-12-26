@@ -1,7 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Briefcase,
+  ChevronDown,
+  Compass,
+  Cpu,
+  KeyRound,
+  Layers,
+  Menu,
+  Network,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  X,
+} from "lucide-react";
 import { FounderThemeSwitcher } from "@/components/FounderShellClient";
 
 interface SubItem {
@@ -9,13 +25,15 @@ interface SubItem {
   caption: string;
   href: string;
   external?: boolean;
+  icon: "shield" | "cloud" | "cpu" | "key" | "network" | "layers" | "briefcase";
 }
 
 interface NavGroup {
   id: string;
   label: string;
   href: string;
-  items?: SubItem[];
+  icon: "compass" | "book" | "wrench";
+  items: SubItem[];
 }
 
 const navGroups: NavGroup[] = [
@@ -23,43 +41,51 @@ const navGroups: NavGroup[] = [
     id: "journey",
     label: "Journey",
     href: "#heritage",
+    icon: "compass",
     items: [
       {
-        label: "Institutional Risk (SBI)",
-        caption: "4+ years in banking audit & access control",
+        label: "Banking Risk",
+        caption: "4+ yrs SBI audit & control",
         href: "#heritage",
+        icon: "shield",
       },
       {
-        label: "Cloud & AI Architecture",
-        caption: "PropEdge, Landing Zones & Zero-Trust GenAI",
+        label: "Cloud & AI",
+        caption: "Landing Zones & PropEdge",
         href: "#vision",
+        icon: "cloud",
       },
       {
-        label: "XERJ AI Reference Memory",
-        caption: "Open-source Terraform patterns for AI agents",
+        label: "XERJ Memory",
+        caption: "Terraform for AI agents",
         href: "#notes",
+        icon: "cpu",
       },
     ],
   },
   {
     id: "notes",
-    label: "Architecture Notes",
+    label: "Notes",
     href: "#notes",
+    icon: "book",
     items: [
       {
-        label: "Identity Before Tooling",
-        caption: "Why Entra ID & VNet boundaries come first",
+        label: "Identity First",
+        caption: "Entra ID & VNet isolation",
         href: "#notes",
+        icon: "shield",
       },
       {
-        label: "Zero-Trust AI Landing Zones",
-        caption: "Private OpenAI, APIM & CMK Key Vault",
+        label: "Zero-Trust AI",
+        caption: "Private OpenAI & CMK",
         href: "#notes",
+        icon: "cpu",
       },
       {
-        label: "Keyless OIDC Delivery",
-        caption: "Eliminating static secrets in CI/CD",
+        label: "Keyless OIDC",
+        caption: "Zero static CI/CD secrets",
         href: "#notes",
+        icon: "key",
       },
     ],
   },
@@ -67,32 +93,73 @@ const navGroups: NavGroup[] = [
     id: "workshop",
     label: "Workshop",
     href: "#workshop",
+    icon: "wrench",
     items: [
       {
-        label: "TerraFarmer Studio",
-        caption: "Visual Cloud-to-Terraform & tfvars product",
+        label: "TerraFarmer",
+        caption: "Visual Cloud-to-Terraform",
         href: "https://terrafarmer.oneps.in",
         external: true,
+        icon: "network",
       },
       {
-        label: "OnePS Engineering Practice",
-        caption: "Cloud, DevSecOps & Platform Consulting",
+        label: "OnePS Practice",
+        caption: "Cloud & DevSecOps studio",
         href: "https://oneps.in",
         external: true,
+        icon: "layers",
       },
       {
-        label: "Schedule a Briefing",
-        caption: "Direct architecture review with Sanjeev",
+        label: "Book Briefing",
+        caption: "Direct call with Sanjeev",
         href: "https://oneps.in/contact?intent=discovery-call",
         external: true,
+        icon: "briefcase",
       },
     ],
   },
 ];
 
+function TopIcon({ icon }: { icon: NavGroup["icon"] }) {
+  const cls = "h-3.5 w-3.5 shrink-0";
+  if (icon === "compass") return <Compass className={cls} aria-hidden="true" />;
+  if (icon === "book") return <BookOpen className={cls} aria-hidden="true" />;
+  return <Wrench className={cls} aria-hidden="true" />;
+}
+
+function SubIcon({ icon }: { icon: SubItem["icon"] }) {
+  const cls = "h-4 w-4";
+  if (icon === "shield") return <ShieldCheck className={cls} aria-hidden="true" />;
+  if (icon === "cpu") return <Cpu className={cls} aria-hidden="true" />;
+  if (icon === "key") return <KeyRound className={cls} aria-hidden="true" />;
+  if (icon === "network") return <Network className={cls} aria-hidden="true" />;
+  if (icon === "layers") return <Layers className={cls} aria-hidden="true" />;
+  if (icon === "briefcase") return <Briefcase className={cls} aria-hidden="true" />;
+  return <Sparkles className={cls} aria-hidden="true" />;
+}
+
 export function FounderHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const openGroup = (id: string) => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenMenu(id);
+  };
+
+  const scheduleClose = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenMenu(null);
+      closeTimerRef.current = null;
+    }, 160);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-[var(--header-bg)]">
@@ -111,7 +178,7 @@ export function FounderHeader() {
           </span>
         </a>
 
-        {/* Desktop Solid Opaque Menus & Submenus */}
+        {/* Desktop Menus & Submenus with Continuous Hover Bridge */}
         <nav aria-label="Primary" className="hidden items-center gap-2 lg:flex">
           {navGroups.map((group) => {
             const isOpen = openMenu === group.id;
@@ -119,71 +186,86 @@ export function FounderHeader() {
               <div
                 key={group.id}
                 className="relative"
-                onMouseEnter={() => setOpenMenu(group.id)}
-                onMouseLeave={() => setOpenMenu(null)}
+                onMouseEnter={() => openGroup(group.id)}
+                onMouseLeave={scheduleClose}
               >
-                <div className="group inline-flex items-center gap-1 rounded-2xl border border-hairline bg-paper px-4 py-2 text-sm font-medium text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-coral hover:bg-mist hover:font-bold hover:text-ink">
+                <div className="group inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-paper px-3.5 py-2 text-sm font-medium text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-coral hover:bg-mist hover:font-bold hover:text-ink">
                   <a
                     href={group.href}
                     onClick={() => setOpenMenu(null)}
-                    className="group-hover:font-bold"
+                    className="inline-flex items-center gap-1.5 group-hover:font-bold"
                   >
-                    {group.label}
+                    <TopIcon icon={group.icon} />
+                    <span>{group.label}</span>
                   </a>
-                  {group.items && (
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-label={`Toggle ${group.label} submenu`}
-                      onClick={() => setOpenMenu(isOpen ? null : group.id)}
-                      className="inline-flex h-5 w-5 cursor-pointer items-center justify-center opacity-80"
-                    >
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-label={`Toggle ${group.label} submenu`}
+                    onClick={() => setOpenMenu(isOpen ? null : group.id)}
+                    className="inline-flex h-5 w-5 cursor-pointer items-center justify-center opacity-80"
+                  >
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
                 </div>
 
-                {group.items && isOpen && (
-                  <div className="shadow-soft absolute left-0 top-full z-50 mt-2 w-80 space-y-1.5 rounded-2xl border border-hairline-strong bg-paper p-2.5">
-                    {group.items.map((sub) =>
-                      sub.external ? (
-                        <a
-                          key={sub.label}
-                          href={sub.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setOpenMenu(null)}
-                          className="group flex items-center justify-between rounded-2xl border border-hairline bg-mist px-4 py-2.5 transition-all hover:-translate-y-0.5 hover:border-emerald hover:bg-elevated"
-                        >
-                          <div>
-                            <p className="text-sm font-medium text-ink group-hover:font-bold group-hover:text-emerald">
-                              {sub.label}
-                            </p>
-                            <p className="text-[11px] text-ink-muted">{sub.caption}</p>
-                          </div>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted group-hover:text-emerald" />
-                        </a>
-                      ) : (
-                        <a
-                          key={sub.label}
-                          href={sub.href}
-                          onClick={() => setOpenMenu(null)}
-                          className="group flex items-center justify-between rounded-2xl border border-hairline bg-mist px-4 py-2.5 transition-all hover:-translate-y-0.5 hover:border-coral hover:bg-elevated"
-                        >
-                          <div>
-                            <p className="text-sm font-medium text-ink group-hover:font-bold group-hover:text-coral">
-                              {sub.label}
-                            </p>
-                            <p className="text-[11px] text-ink-muted">{sub.caption}</p>
-                          </div>
-                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-muted group-hover:text-coral" />
-                        </a>
-                      )
-                    )}
+                {isOpen && (
+                  <div
+                    onMouseEnter={() => openGroup(group.id)}
+                    onMouseLeave={scheduleClose}
+                    className="absolute left-0 top-full z-50 w-76 pt-2"
+                  >
+                    <div className="shadow-soft space-y-1.5 rounded-2xl border border-hairline-strong bg-paper p-2.5">
+                      {group.items.map((sub) =>
+                        sub.external ? (
+                          <a
+                            key={sub.label}
+                            href={sub.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpenMenu(null)}
+                            className="group flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-mist px-3.5 py-2.5 transition-all hover:-translate-y-0.5 hover:border-emerald hover:bg-elevated"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-hairline bg-paper text-emerald">
+                                <SubIcon icon={sub.icon} />
+                              </span>
+                              <div>
+                                <p className="text-sm font-medium text-ink group-hover:font-bold group-hover:text-emerald">
+                                  {sub.label}
+                                </p>
+                                <p className="text-[11px] text-ink-muted">{sub.caption}</p>
+                              </div>
+                            </div>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted group-hover:text-emerald" />
+                          </a>
+                        ) : (
+                          <a
+                            key={sub.label}
+                            href={sub.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="group flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-mist px-3.5 py-2.5 transition-all hover:-translate-y-0.5 hover:border-coral hover:bg-elevated"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-hairline bg-paper text-coral">
+                                <SubIcon icon={sub.icon} />
+                              </span>
+                              <div>
+                                <p className="text-sm font-medium text-ink group-hover:font-bold group-hover:text-coral">
+                                  {sub.label}
+                                </p>
+                                <p className="text-[11px] text-ink-muted">{sub.caption}</p>
+                              </div>
+                            </div>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-muted group-hover:text-coral" />
+                          </a>
+                        )
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
@@ -218,10 +300,11 @@ export function FounderHeader() {
           <div className="space-y-3">
             {navGroups.map((group) => (
               <div key={group.id} className="space-y-1.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald">
-                  {group.label}
+                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald">
+                  <TopIcon icon={group.icon} />
+                  <span>{group.label}</span>
                 </p>
-                {group.items?.map((sub) => (
+                {group.items.map((sub) => (
                   <a
                     key={sub.label}
                     href={sub.href}
@@ -230,7 +313,10 @@ export function FounderHeader() {
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between rounded-xl border border-hairline bg-mist px-3.5 py-2 text-sm font-medium text-ink hover:border-coral hover:font-bold"
                   >
-                    <span>{sub.label}</span>
+                    <span className="flex items-center gap-2">
+                      <SubIcon icon={sub.icon} />
+                      <span>{sub.label}</span>
+                    </span>
                     {sub.external ? (
                       <ArrowUpRight className="h-3.5 w-3.5 text-emerald" />
                     ) : (
