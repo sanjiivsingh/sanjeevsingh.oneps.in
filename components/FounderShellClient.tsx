@@ -232,25 +232,18 @@ export function FounderAkshvani() {
     return () => globalThis.clearTimeout(fb);
   }, [showIdle, isOpen, dismissed]);
 
+  const greetingAudioRef = useRef<HTMLAudioElement | null>(null);
+
   const speakGreetingOnClick = () => {
-    if (typeof window === "undefined" || typeof window.speechSynthesis === "undefined") return;
+    if (typeof window === "undefined") return;
     try {
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(
-        "Namaste! Welcome. I am your assistant here, how can I help you?"
-      );
-      const voices = synth.getVoices();
-      const female =
-        voices.find((v) =>
-          /neerja|veena|raveena|samantha|karen|victoria|zira|female/i.test(v.name)
-        ) || voices[0];
-      if (female) u.voice = female;
-      u.lang = female?.lang || "en-IN";
-      u.pitch = 1.08;
-      u.rate = 0.96;
-      u.volume = 1;
-      synth.speak(u);
+      if (!greetingAudioRef.current) {
+        greetingAudioRef.current = new Audio("/audio/namaste-greeting.mp3");
+        greetingAudioRef.current.preload = "auto";
+      }
+      greetingAudioRef.current.currentTime = 0;
+      greetingAudioRef.current.volume = 1;
+      greetingAudioRef.current.play().catch(() => {});
     } catch {}
   };
 
