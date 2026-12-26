@@ -2,8 +2,9 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
   FounderAkshvani,
   FounderInteractiveCard,
-  FounderThemeSwitcher,
 } from "@/components/FounderShellClient";
+import { FounderHeader } from "@/components/FounderHeader";
+import { FounderArchitectureNotes } from "@/components/FounderArchitectureNotes";
 
 const visionPillars = [
   {
@@ -75,62 +76,7 @@ const principles = [
 export default function FounderPage() {
   return (
     <div className="flex min-h-screen flex-col bg-alabaster text-ink">
-      {/* Solid Opaque Header with Bold Hover */}
-      <header className="sticky top-0 z-40 border-b border-hairline bg-[var(--header-bg)]">
-        <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a
-            href="#top"
-            className="flex items-center gap-3 text-left"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline-strong bg-paper text-sm font-bold text-coral">
-              SS
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-base font-bold text-ink">
-                Sanjeev <span className="text-coral">Singh</span>
-              </span>
-              <span className="text-[11px] font-medium text-ink-muted">
-                Founder · OnePS
-              </span>
-            </span>
-          </a>
-
-          <nav aria-label="Primary" className="flex items-center gap-2.5 text-sm">
-            {[
-              { label: "Vision", href: "#vision" },
-              { label: "Heritage", href: "#heritage" },
-              { label: "Workshop", href: "#workshop" },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hidden rounded-2xl border border-hairline bg-paper px-4 py-2 text-sm font-medium text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-coral hover:bg-mist hover:font-bold hover:text-ink md:inline-flex"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="https://terrafarmer.oneps.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden rounded-2xl border border-hairline bg-paper px-4 py-2 text-sm font-medium text-emerald transition-all hover:-translate-y-0.5 hover:border-emerald hover:bg-mist hover:font-bold sm:inline-flex items-center gap-1.5"
-            >
-              <span>TerraFarmer</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <FounderThemeSwitcher />
-            <a
-              href="https://oneps.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-coral px-4 py-2 text-sm font-bold text-pure-white transition-colors hover:bg-coral-hover"
-            >
-              <span>OnePS.in</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </nav>
-        </div>
-      </header>
+      <FounderHeader />
 
       <main id="top" className="flex-1">
         {/* Hero */}
@@ -274,6 +220,9 @@ export default function FounderPage() {
             </div>
           </div>
         </section>
+
+        {/* Architecture Notes & Essays */}
+        <FounderArchitectureNotes />
 
         {/* Workshop & Products */}
         <section id="workshop" className="bg-paper py-16 sm:py-22">
